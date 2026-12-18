@@ -6,18 +6,19 @@ A page passing automatic validation can still contain a transcription error. Com
 
 ## Run the synthetic controls
 
-From a clone of OpenCR, fetch the reviewed revision in a clean working copy. The scoring script uses the Python 3.11+ standard library and requires no model or GPU.
+Run these commands in a new directory. They use the [merged scorer](https://github.com/cdliai/opencr/tree/faf41afa7823d252dd9e55813a8cb1dfac240349/benchmarks) and its bundled controls. The scoring script uses the Python 3.11+ standard library and requires no model or GPU.
 
 ```sh
-git fetch origin refs/pull/14/head
-git checkout --detach 6b9f14396ed785c2ed1757734938d01e54ab362b
+git clone https://github.com/cdliai/opencr.git
+cd opencr
+git checkout --detach faf41afa7823d252dd9e55813a8cb1dfac240349
 gold=benchmarks/fixtures/synthetic-gold.jsonl
 ocr=benchmarks/fixtures/synthetic-hypotheses.jsonl
 python3 benchmarks/run.py "$gold" "$ocr"
 python3 benchmarks/run.py "$gold" "$ocr" --normalization raw
 ```
 
-The control files contain seven reference pages and six predictions. Page 4 is missing. The hypotheses deliberately contain edits. The table checks the scorer, not the performance of DeepSeek-OCR-2 or any other engine.
+The control files contain seven reference pages and six predictions. Page 4 is missing. The hypotheses deliberately contain edits. Use the following counts to verify the scorer. They give no estimate of OCR engine accuracy.
 
 | Mode | Character edits / reference characters | Word edits / reference words | Missing pages |
 | --- | ---: | ---: | ---: |

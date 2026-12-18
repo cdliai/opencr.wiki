@@ -1,6 +1,6 @@
 # OpenCR ile Türkçe belgeleri işleme
 
-[English](https://github.com/cdliai/opencr/wiki) · [Türkçe kurulum](https://github.com/cdliai/opencr/blob/main/README.tr.md) · [Katkı verenler](https://cdli.ai/acik-kaynak/katki-verenler?project=opencr)
+[English](https://github.com/cdliai/opencr/wiki) · [CDLI’de sayfa örnekleri](https://cdli.ai/acik-kaynak/opencr) · [Türkçe kurulum](https://github.com/cdliai/opencr/blob/main/README.tr.md) · [Katkı verenler](https://cdli.ai/acik-kaynak/katki-verenler?project=opencr)
 
 OpenCR, taranmış PDF’lerdeki metni okur. Araştırmacı, bir arama sonucundan kaynak belgedeki fiziksel sayfaya dönebilir. Türkçe, Osmanlı Türkçesi ve Arapça içeren tarihî belgeler için [Anadolu OCR Corpus](https://huggingface.co/datasets/fatihburakkaragoz/anadolu-ocr-corpus) yayımlanmış bir örnektir.
 
