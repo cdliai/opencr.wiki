@@ -1,0 +1,46 @@
+# Evaluating Turkish OCR · Türkçe OCR ölçümü
+
+[Scorer contribution by @Sinkleberg](https://github.com/cdliai/opencr/pull/14) · [Benchmark scope](https://github.com/cdliai/opencr/issues/2)
+
+A page passing automatic validation can still contain a transcription error. Compare each OCR hypothesis to a human-reviewed transcript of the **same physical page**. Use a stable document identifier in both files. Keep the original page numbers even if the printed book starts on another page.
+
+## Run the synthetic controls
+
+From a clone of OpenCR, fetch the reviewed revision in a clean working copy. The scoring script uses the Python 3.11+ standard library and requires no model or GPU.
+
+```sh
+git fetch origin refs/pull/14/head
+git checkout --detach 6b9f14396ed785c2ed1757734938d01e54ab362b
+gold=benchmarks/fixtures/synthetic-gold.jsonl
+ocr=benchmarks/fixtures/synthetic-hypotheses.jsonl
+python3 benchmarks/run.py "$gold" "$ocr"
+python3 benchmarks/run.py "$gold" "$ocr" --normalization raw
+```
+
+The control files contain seven reference pages and six predictions. Page 4 is missing. The hypotheses deliberately contain edits. The table checks the scorer, not the performance of DeepSeek-OCR-2 or any other engine.
+
+| Mode | Character edits / reference characters | Word edits / reference words | Missing pages |
+| --- | ---: | ---: | ---: |
+| NFC | 19 / 93 | 6 / 18 | 1 |
+| Raw | 21 / 93 | 7 / 18 | 1 |
+
+## Prepare your own inputs
+
+Write UTF-8 JSON Lines, one object per page. An example reference row is shown below.
+
+```json
+{"document_id":"example-01","page":1,"text":"İnce ışık."}
+```
+
+- The scorer matches on `document_id` and one-based `page`. It rejects duplicate page identities and predictions outside the reference set.
+- A missing page counts as deletions of the full reference text. An explicit empty prediction is scored as empty and tracked separately from missing pages.
+- CER divides all character edits by the number of reference code points, including punctuation and spaces. WER uses whitespace-separated tokens. Both preserve case. With no reference units, the corresponding rate is null.
+- NFC composes equivalent sequences, including a capital I followed by a combining dot. It keeps the distinction between dotted and dotless letters. Raw mode preserves the original code points.
+
+## Türkçe
+
+Her fiziksel sayfa için bağımsız olarak gözden geçirilmiş bir referans metin hazırlayın. Belge kimliği ve sayfa numarası iki dosyada aynı olmalı. Eksik sayfa, referanstaki bütün karakterler ve sözcükler silinmiş gibi hesaba girer.
+
+Yedi yapay örnek, ölçüm aracının doğru çalıştığını sınar. Bu sonuçlardan bir OCR motorunun Türkçe doğruluğu çıkarılamaz. Motor karşılaştırması için [#2](https://github.com/cdliai/opencr/issues/2) kapsamındaki ortak sayfalar ve bağımsız transkripsiyonlar gerekir.
+
+[Corpus checks](https://github.com/cdliai/opencr/wiki/Corpus) · [Contribution priorities](https://github.com/cdliai/opencr/wiki/Roadmap)
