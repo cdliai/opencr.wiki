@@ -1,5 +1,20 @@
 # Evaluating Turkish OCR · Türkçe OCR ölçümü
 
+## Official Gazette sample
+
+[Reproduce the comparison](https://github.com/cdliai/opencr/blob/main/benchmarks/RESULTS.md) on 25 older and 25 newer Turkish Official Gazette pages. TurkishOCR-Bench authors describe their transcripts as human-verified. We compared archived predictions after NFC normalization, including punctuation and layout characters. The sample measures transcription distance. It cannot establish production speed or end-to-end OpenCR accuracy.
+
+| Saved predictions | CER | WER |
+| --- | ---: | ---: |
+| DeepSeek-OCR-2 | 13.28% | 20.38% |
+| PaddleOCR-VL-1.6 | 9.18% | 13.32% |
+| MoganOCR-TR | 2.09% | 3.71% |
+
+The benchmark authors also developed MoganOCR-TR. Do not use the evaluation pages for training.
+
+**Türkçe ölçüm.** Elli sayfada üç modelin daha önce yayımlanmış çıktılarını karşılaştırdık. Satır sonları ve biçimlendirme karakterleri de hata oranlarını etkiler. Bu çalışmada yeni model çıkarımı yapılmadı.
+
+
 [Scorer contribution by @Sinkleberg](https://github.com/cdliai/opencr/pull/14) · [Benchmark scope](https://github.com/cdliai/opencr/issues/2)
 
 A page passing automatic validation can still contain a transcription error. Compare each OCR hypothesis to a human-reviewed transcript of the **same physical page**. Use a stable document identifier in both files. Keep the original page numbers even if the printed book starts on another page.

@@ -25,6 +25,12 @@ python3 -c 'from ocr_pipeline.services.text_cleaner import TextCleaner; print(Te
 
 ## Kayıtları kullanma
 
-`output/runs/<run_id>/dataset/` altında `pages.parquet` her sayfa, `documents.parquet` her belge için bir kayıt içerir. `manifest.json` ile sayıları karşılaştırın. Ham metin ve temiz metin farklı karakter konumlarına sahip olabilir. [Durak ile aramada](https://cdli.ai/acik-kaynak/durak) kullandığınız metin sürümünü sayfa kimliğiyle saklayın.
+`output/runs/<run_id>/dataset/` altında `pages.parquet` denetimi geçen her sayfa, `documents.parquet` her belge için bir kayıt içerir. `manifest.json` ile sayıları karşılaştırın. Ham metin ve temiz metin farklı karakter konumlarına sahip olabilir. [Durak ile aramada](https://cdli.ai/acik-kaynak/durak) kullandığınız metin sürümünü sayfa kimliğiyle saklayın.
 
 [Veri kalitesi ve Parquet](https://github.com/cdliai/opencr/wiki/Corpus) · [Ölçüm yöntemi](https://github.com/cdliai/opencr/wiki/Evaluation) · [Geliştirme öncelikleri](https://github.com/cdliai/opencr/wiki/Roadmap)
+
+## Metin katmanı ve dışa aktarma
+
+OpenCR, yalnızca metin içeren PDF sayfalarında önce gömülü metni denetler. Uygunsa modeli çağırmadan `embedded_pdf_text` kaydı üretir. Görselli sayfalar ile kısa veya bozuk metinler OCR yolunu izler. Tüm sayfalarda OCR için `PREFER_EMBEDDED_TEXT=false` ayarını kullanın.
+
+Sayfa sayısı ile metin yuvası sayısı tutmazsa belgeyi, boş veya hatalı sonuçlarda ise ilgili sayfaları `quality.review` alanından inceleyin. Özgün dosyalar saklanır. [50 Resmî Gazete sayfasında karşılaştırma](https://github.com/cdliai/opencr/blob/main/benchmarks/RESULTS.md), önceden kaydedilmiş üç model çıktısını aynı ölçütlerle değerlendirir.

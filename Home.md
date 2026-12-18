@@ -4,6 +4,8 @@ OpenCR converts scanned PDFs into page and document records for search and langu
 
 [Interactive examples on CDLI](https://cdli.ai/en/open-source/opencr) · [English setup](https://github.com/cdliai/opencr#readme) · [Türkçe kurulum](https://github.com/cdliai/opencr/blob/main/README.tr.md) · [Anadolu OCR Corpus](https://huggingface.co/datasets/fatihburakkaragoz/anadolu-ocr-corpus)
 
+[Export checks and PDF extraction](https://github.com/cdliai/opencr/wiki/Roadmap) · [50-page Turkish OCR comparison](https://github.com/cdliai/opencr/wiki/Evaluation)
+
 ## Türkçe
 
 OpenCR, taranmış PDF’leri sayfa ve belge düzeyinde metin kayıtlarına dönüştürür. Özgün sayfa numarası, ham metin ve temiz metin birlikte saklanır. Bir arama sonucunu bu bilgilerle kaynak sayfada denetleyebilirsiniz.
